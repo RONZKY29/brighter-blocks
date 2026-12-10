@@ -9,45 +9,65 @@
 :root{--bg:#fdf8f2;--surface:#ffffff;--ink:#3a2a22;--muted:#8a7265;--coral:#e8603c;--coral-dark:#c74a28;--coral-soft:#fdeae3;--line:#eedfd3;--ok:#2f9e6b;}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Inter,sans-serif;background:var(--bg);color:var(--ink)}
+button{font-family:inherit;cursor:pointer}
 header{position:sticky;top:0;z-index:50;background:rgba(253,248,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{max-width:980px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-family:'DM Serif Display',serif;font-size:21px;color:var(--coral-dark)}
 .nav .tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--coral);border:1px solid var(--coral);border-radius:999px;padding:5px 14px}
 main{max-width:980px;margin:0 auto;padding:0 24px 80px}
-.hero{padding:64px 0 36px;text-align:center}
+.hero{padding:56px 0 32px;text-align:center}
 .kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--coral)}
-h1{font-family:'DM Serif Display',serif;font-size:clamp(40px,6vw,66px);line-height:1.08;margin:14px 0 16px}
+h1{font-family:'DM Serif Display',serif;font-size:clamp(38px,6vw,60px);line-height:1.08;margin:14px 0 16px}
 h1 em{color:var(--coral)}
-.hero p{max-width:600px;margin:0 auto;color:var(--muted);font-size:17px;line-height:1.65}
-.fund{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px;margin:36px 0;box-shadow:0 6px 24px rgba(200,120,80,.08)}
+.hero p{max-width:620px;margin:0 auto;color:var(--muted);font-size:17px;line-height:1.65}
+.fund{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;margin:32px 0 20px;box-shadow:0 6px 24px rgba(200,120,80,.08)}
 .fund .l{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.fund .row{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 0 14px}
-.fund .v{font-family:'DM Serif Display',serif;font-size:clamp(34px,5vw,46px)}
-.fund .v small{font-family:Inter;font-size:16px;color:var(--muted);font-weight:400}
+.fund .row{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 0 14px;flex-wrap:wrap;gap:6px}
+.fund .v{font-family:'DM Serif Display',serif;font-size:clamp(30px,5vw,42px)}
+.fund .v small{font-family:Inter;font-size:15px;color:var(--muted);font-weight:400}
 .fund .pct{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--ok)}
-.bar{height:14px;border-radius:999px;background:#f3e5da;overflow:hidden}
+.bar{height:14px;border-radius:999px;background:#f3e5da;overflow:hidden;position:relative}
 .bar div{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--coral),#f0a05e);width:0;transition:width 1s cubic-bezier(.22,1,.36,1)}
-.gives{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
-.give{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:11px 24px;font-size:15px;font-weight:600;cursor:pointer;color:var(--ink);transition:.2s;font-family:inherit}
-.give:hover{border-color:var(--coral);background:var(--coral-soft)}
-.receipt{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ok);opacity:0;transform:translateX(-6px);transition:.4s}
-.receipt.show{opacity:1;transform:none}
-h2{font-family:'DM Serif Display',serif;font-size:26px;margin:46px 0 18px}
+.milestones{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted);margin-top:6px}
+.milestones .hit{color:var(--ok);font-weight:600}
+.gives{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.give{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:11px 22px;font-size:15px;font-weight:600;color:var(--ink);transition:.2s}
+.give:hover,.give.sel{border-color:var(--coral);background:var(--coral-soft)}
+.gives input{width:110px;border:2px solid var(--line);border-radius:999px;padding:11px 16px;font-size:15px;font-family:inherit;background:var(--surface);color:var(--ink)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.fields input{width:100%;border:2px solid var(--line);border-radius:14px;padding:11px 14px;font-size:14px;font-family:inherit;background:var(--surface);color:var(--ink)}
+.recurring{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-top:14px}
+.recurring input{accent-color:var(--coral);width:17px;height:17px}
+.donate-btn{margin-top:18px;width:100%;background:var(--coral);color:#fff;border:none;border-radius:999px;padding:14px;font-size:16px;font-weight:600;transition:.2s}
+.donate-btn:hover{background:var(--coral-dark)}
+.impact{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ok);margin-top:12px;min-height:18px}
+h2{font-family:'DM Serif Display',serif;font-size:26px;margin:42px 0 16px}
 .camps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.camp{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;transition:transform .25s,box-shadow .25s}
+.camp{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;transition:transform .25s,box-shadow .25s}
 .camp:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(200,120,80,.12)}
-.camp .e{font-size:34px}
+.camp .e{font-size:32px}
 .camp .n{font-weight:600;margin:8px 0 2px}
-.camp .m{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:12px}
-.camp .bar{height:9px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:52px}
+.camp .m{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:10px}
+.camp .bar{height:9px;margin-bottom:12px}
+.camp button{border:1.5px solid var(--coral);background:none;color:var(--coral-dark);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600}
+.camp button:hover{background:var(--coral-soft)}
+.wall{display:flex;flex-wrap:wrap;gap:8px}
+.donor{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:13.5px;animation:pop .4s}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.donor b{color:var(--coral-dark)}
+.donor small{color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;margin-top:44px}
 .panel h2{margin:0 0 14px;font-size:24px}
 .panel ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
 .panel li{color:var(--muted);font-size:14.5px}
+.feed{font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:2;color:var(--muted);max-height:190px;overflow-y:auto}
+.feed b{color:var(--coral-dark)}
 footer{border-top:1px solid var(--line);padding:28px;text-align:center;font-size:14px;color:var(--muted)}
 footer a{color:var(--coral);font-weight:600;text-decoration:none}
-.confetti{position:fixed;font-size:22px;pointer-events:none;animation:fall 1.4s forwards}
-@keyframes fall{from{transform:translateY(0) rotate(0);opacity:1}to{transform:translateY(120px) rotate(200deg);opacity:0}}
+.confetti{position:fixed;font-size:22px;pointer-events:none;animation:fall 1.5s forwards;z-index:200}
+@keyframes fall{from{transform:translateY(0) rotate(0);opacity:1}to{transform:translateY(140px) rotate(220deg);opacity:0}}
+.toast{position:fixed;bottom:20px;right:18px;background:var(--coral-dark);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none;z-index:120;max-width:330px}
+.toast.show{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -57,62 +77,120 @@ footer a{color:var(--coral);font-weight:600;text-decoration:none}
 </div></header>
 <main>
   <section class="hero">
-    <p class="kicker">Demo foundation · sample data</p>
+    <p class="kicker">Demo foundation · working donations & donor wall</p>
     <h1>Every gift counted.<br><em>Every donor thanked.</em></h1>
-    <p>A sample donation platform with the back-office automated away: instant receipts, donor CRM sync, recurring-gift nudges, and impact reports that write themselves — the systems Ron builds for non-profits.</p>
+    <p>A working donation platform: give any amount to the fund or a specific campaign, join the donor wall, download your tax receipt, and watch the back-office automation run. Everything persists between visits (and no real money moves).</p>
   </section>
 
   <div class="fund">
     <p class="l">2026 Annual Fund</p>
     <div class="row">
-      <p class="v">$<span id="raised">32,750</span> <small>of $50,000</small></p>
-      <p class="pct" id="pct">65.5%</p>
+      <p class="v">$<span id="raised">0</span> <small>of $50,000</small></p>
+      <p class="pct" id="pct"></p>
     </div>
     <div class="bar"><div id="mainbar"></div></div>
-    <div class="gives">
-      <button class="give" onclick="donate(25,event)">Give $25</button>
-      <button class="give" onclick="donate(50,event)">Give $50</button>
-      <button class="give" onclick="donate(100,event)">Give $100</button>
-      <button class="give" onclick="donate(250,event)">Give $250</button>
-      <span class="receipt" id="receipt"></span>
+    <div class="milestones" id="miles"></div>
+    <div class="gives" id="amounts"></div>
+    <div class="fields">
+      <input id="dn" placeholder="Your name (for the donor wall)">
+      <input id="de" placeholder="Email (for your receipt)">
     </div>
+    <label class="recurring"><input type="checkbox" id="rec"> Make it monthly — automation will remind & renew</label>
+    <button class="donate-btn" onclick="donate(event)">Donate</button>
+    <p class="impact" id="impact"></p>
   </div>
 
   <h2>Active campaigns</h2>
   <div class="camps" id="camps"></div>
 
+  <h2>Donor wall</h2>
+  <div class="wall" id="wall"></div>
+
   <div class="panel">
-    <h2>What gets automated here</h2>
+    <h2>Back-office automation log</h2>
+    <div class="feed" id="feed"><b>→</b> donation pipeline online · receipt engine armed</div>
+  </div>
+
+  <div class="panel">
+    <h2>What's automated here</h2>
     <ul>
-      <li>→ Instant tax receipts and personalized thank-you emails</li>
-      <li>→ Donor CRM sync with giving history and segments</li>
-      <li>→ Recurring-gift reminders and lapsed-donor win-back campaigns</li>
-      <li>→ Quarterly impact reports assembled from program data</li>
+      <li>→ Every gift: instant receipt (downloadable), CRM record, thank-you queued</li>
+      <li>→ Campaign goals track live; milestone alerts fire at 25/50/75/100%</li>
+      <li>→ Monthly gifts get an automated renewal & reminder schedule</li>
+      <li>→ Donor wall and totals persist in your browser between visits</li>
     </ul>
   </div>
 </main>
 <footer>Demo built by Ron Manguiat · <a href="https://portfolio-website-five-delta-67.vercel.app/#contact">Automate your mission →</a></footer>
+<div class="toast" id="toast"></div>
 <script>
-const GOAL=50000;let raised=32750;
-const CAMPS=[
+const GOAL=50000;
+const LS=k=>JSON.parse(localStorage.getItem("bb_"+k)||"null");
+const SV=(k,v)=>localStorage.setItem("bb_"+k,JSON.stringify(v));
+let raised=LS("raised")??32750;
+let donors=LS("donors")||[{n:"Anonymous",a:250},{n:"M. Rivera",a:100},{n:"The Tan Family",a:500}];
+let CAMPS=LS("camps")||[
  {e:"📚",n:"School Supplies Drive",r:8200,g:10000},
  {e:"🍲",n:"Community Kitchen",r:15400,g:20000},
  {e:"🌳",n:"Urban Tree Planting",r:9150,g:20000}];
+let amt=50,target=-1;
 const $=id=>document.getElementById(id);
+let toastTimer;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2800)}
+function log(m){const f=$("feed");f.innerHTML=`<b>→</b> ${new Date().toLocaleTimeString()} · ${m}<br>`+f.innerHTML}
+function impactLine(a){const meals=Math.floor(a/5),books=Math.floor(a/12),trees=Math.floor(a/25);
+ const parts=[];if(meals)parts.push(meals+" meals");if(books)parts.push(books+" book kits");if(trees)parts.push(trees+" trees");
+ return parts.length?`$${a} ≈ ${parts.join(" or ")}`:""}
+function renderAmounts(){$("amounts").innerHTML=
+ [25,50,100,250].map(a=>`<button class="give ${amt===a?'sel':''}" onclick="amt=${a};renderAmounts()">$${a}</button>`).join("")+
+ `<input type="number" placeholder="Custom $" onchange="amt=Math.max(1,+this.value||0);renderAmounts()" value="${[25,50,100,250].includes(amt)?'':amt}">`;
+ $("impact").textContent=impactLine(amt)}
 function paint(){$("raised").textContent=raised.toLocaleString();
  const p=Math.min(100,raised/GOAL*100);
- $("pct").textContent=p.toFixed(1)+"%";$("mainbar").style.width=p+"%"}
-function donate(amt,ev){raised+=amt;paint();
- const r=$("receipt");r.textContent=`✓ $${amt} received → receipt emailed, CRM updated, thank-you queued`;
- r.classList.remove("show");void r.offsetWidth;r.classList.add("show");
- const c=document.createElement("span");c.className="confetti";c.textContent="🎉";
- c.style.left=ev.clientX+"px";c.style.top=ev.clientY-10+"px";
- document.body.appendChild(c);setTimeout(()=>c.remove(),1400)}
-$("camps").innerHTML=CAMPS.map(c=>{const p=c.r/c.g*100;return`
+ $("pct").textContent=p.toFixed(1)+"%";$("mainbar").style.width=p+"%";
+ $("miles").innerHTML=[25,50,75,100].map(m=>`<span class="${p>=m?'hit':''}">${p>=m?"✓":""} ${m}%</span>`).join("")}
+function renderCamps(){$("camps").innerHTML=CAMPS.map((c,i)=>{const p=Math.min(100,c.r/c.g*100);return`
  <div class="camp"><div class="e">${c.e}</div><div class="n">${c.n}</div>
-  <div class="m">$${c.r.toLocaleString()} / $${c.g.toLocaleString()}</div>
-  <div class="bar"><div style="width:${p}%"></div></div></div>`}).join("");
-setTimeout(paint,150);
+  <div class="m">$${c.r.toLocaleString()} / $${c.g.toLocaleString()} · ${p.toFixed(0)}%</div>
+  <div class="bar"><div style="width:${p}%"></div></div>
+  <button onclick="target=${i};toast('🎯 Next donation goes to: ${c.n}')">${target===i?"✓ Selected":"Give to this"}</button></div>`}).join("")}
+function renderWall(){$("wall").innerHTML=donors.slice().reverse().slice(0,24).map(d=>
+ `<span class="donor"><b>${d.n}</b> <small>$${d.a}${d.rec?"/mo":""}</small></span>`).join("")}
+function receiptFile(name,a,rec){const txt=
+`BRIGHTER BLOCKS FOUNDATION — DONATION RECEIPT (DEMO)
+----------------------------------------------------
+Date:    ${new Date().toLocaleString()}
+Donor:   ${name}
+Amount:  $${a}.00 ${rec?"(monthly recurring)":"(one-time)"}
+Receipt: BB-${Date.now().toString(36).toUpperCase()}
+
+This is a demo document — no real donation was made.
+Demo by Ron Manguiat.`;
+ const b=new Blob([txt],{type:"text/plain"});
+ const l=document.createElement("a");l.href=URL.createObjectURL(b);
+ l.download="brighter-blocks-receipt.txt";l.click()}
+function donate(ev){const a=amt;if(!a)return;
+ const name=$("dn").value.trim()||"Anonymous";const rec=$("rec").checked;
+ const before=raised/GOAL*100;
+ raised+=a;SV("raised",raised);
+ donors.push({n:name,a,rec});SV("donors",donors);
+ if(target>=0){CAMPS[target].r+=a;SV("camps",CAMPS)}
+ paint();renderCamps();renderWall();
+ const after=raised/GOAL*100;
+ [25,50,75,100].forEach(m=>{if(before<m&&after>=m){
+  log(`🎉 MILESTONE: annual fund crossed ${m}% → board notified, social post queued`);
+  toast(`🎉 ${m}% milestone reached!`)}});
+ log(`gift received: $${a} from ${name}${rec?" (monthly)":""}${target>=0?" → "+CAMPS[target].n:""}`);
+ setTimeout(()=>log(`receipt BB emailed to ${$("de").value||"donor"} · CRM record created`),700);
+ setTimeout(()=>log(`personalized thank-you queued for ${name}`),1400);
+ if(rec)setTimeout(()=>log(`monthly renewal scheduled · reminder 3 days before charge`),2100);
+ receiptFile(name,a,rec);
+ toast(`💛 Thank you, ${name}! Receipt downloaded.`);
+ for(let i=0;i<6;i++){const c=document.createElement("span");c.className="confetti";
+  c.textContent=["🎉","✨","💛"][i%3];
+  c.style.left=(ev.clientX-40+Math.random()*80)+"px";c.style.top=(ev.clientY-10)+"px";
+  document.body.appendChild(c);setTimeout(()=>c.remove(),1500)}}
+renderAmounts();paint();renderCamps();renderWall();
+log("session loaded · "+donors.length+" donor(s) on the wall");
 </script>
 </body>
 </html>
