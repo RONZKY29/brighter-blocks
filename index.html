@@ -15,7 +15,11 @@ header{position:sticky;top:0;z-index:50;background:rgba(253,248,242,.92);backdro
 .logo{font-family:'DM Serif Display',serif;font-size:21px;color:var(--coral-dark)}
 .nav .tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--coral);border:1px solid var(--coral);border-radius:999px;padding:5px 14px}
 main{max-width:980px;margin:0 auto;padding:0 24px 80px}
-.hero{padding:56px 0 32px;text-align:center}
+.hero{padding:56px 0 32px;text-align:center;position:relative}
+#bg3d{position:absolute;left:50%;top:-20px;transform:translateX(-50%);width:min(700px,90vw);height:100%;pointer-events:none;opacity:.5;z-index:-1}
+.simtag{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral-dark);background:var(--coral-soft);border-radius:999px;padding:6px 16px}
+.simtag .dot{width:8px;height:8px;border-radius:50%;background:var(--coral);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
 .kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--coral)}
 h1{font-family:'DM Serif Display',serif;font-size:clamp(38px,6vw,60px);line-height:1.08;margin:14px 0 16px}
 h1 em{color:var(--coral)}
@@ -80,6 +84,8 @@ footer a{color:var(--coral);font-weight:600;text-decoration:none}
     <p class="kicker">Demo foundation · working donations & donor wall</p>
     <h1>Every gift counted.<br><em>Every donor thanked.</em></h1>
     <p>A working donation platform: give any amount to the fund or a specific campaign, join the donor wall, download your tax receipt, and watch the back-office automation run. Everything persists between visits (and no real money moves).</p>
+    <span class="simtag"><span class="dot"></span> LIVE: gifts arriving from other donors — watch the fund grow</span>
+    <canvas id="bg3d"></canvas>
   </section>
 
   <div class="fund">
@@ -191,6 +197,60 @@ function donate(ev){const a=amt;if(!a)return;
   document.body.appendChild(c);setTimeout(()=>c.remove(),1500)}}
 renderAmounts();paint();renderCamps();renderWall();
 log("session loaded · "+donors.length+" donor(s) on the wall");
+
+/* ---- LIVE GIVING SIMULATION: gifts arrive on their own ---- */
+const GIVERS=["H. Patel","Anonymous","C. Diaz","The Kims","J. Okoro","B. Laurent","Anonymous"];
+setInterval(()=>{
+ const a=[10,15,20,25,40,50,75][Math.floor(Math.random()*7)];
+ const n=GIVERS[Math.floor(Math.random()*GIVERS.length)];
+ const before=raised/GOAL*100;
+ raised+=a;SV("raised",raised);
+ donors.push({n,a});SV("donors",donors);
+ const ci=Math.floor(Math.random()*CAMPS.length);
+ CAMPS[ci].r+=a;SV("camps",CAMPS);
+ paint();renderCamps();renderWall();
+ log(`💛 gift received: $${a} from ${n} → ${CAMPS[ci].n} · receipt + thank-you automated`);
+ const after=raised/GOAL*100;
+ [25,50,75,100].forEach(m=>{if(before<m&&after>=m){
+  log(`🎉 MILESTONE: annual fund crossed ${m}% → board notified, social post queued`);
+  toast(`🎉 ${m}% milestone reached!`)}});
+},10000);
+
+/* ---- 3D floating hearts & coins (Three.js) ---- */
+(function(){const s=document.createElement("script");
+ s.src="https://unpkg.com/three@0.160.0/build/three.min.js";
+ s.onload=()=>{const cv=document.getElementById("bg3d");if(!cv)return;
+  const W=cv.offsetWidth,H=cv.offsetHeight;
+  const ren=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+  ren.setSize(W,H);ren.setPixelRatio(Math.min(devicePixelRatio,2));
+  const sc=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(50,W/H,.1,100);cam.position.z=9;
+  sc.add(new THREE.AmbientLight(0xffffff,.9));
+  const dl=new THREE.DirectionalLight(0xfff0e0,.8);dl.position.set(2,4,6);sc.add(dl);
+  // heart shape
+  const hs=new THREE.Shape();
+  hs.moveTo(0,.5);hs.bezierCurveTo(0,.8,-.5,1,-.75,.7);hs.bezierCurveTo(-1.1,.25,-.6,-.3,0,-.8);
+  hs.bezierCurveTo(.6,-.3,1.1,.25,.75,.7);hs.bezierCurveTo(.5,1,0,.8,0,.5);
+  const heartGeo=new THREE.ExtrudeGeometry(hs,{depth:.3,bevelEnabled:true,bevelSize:.06,bevelThickness:.06,bevelSegments:2});
+  heartGeo.center();
+  const coinGeo=new THREE.CylinderGeometry(.35,.35,.08,24);
+  const heartMat=new THREE.MeshStandardMaterial({color:0xe8603c,roughness:.4});
+  const coinMat=new THREE.MeshStandardMaterial({color:0xf0a05e,roughness:.3,metalness:.5});
+  const g=new THREE.Group();
+  for(let i=0;i<10;i++){
+   const isHeart=i%2===0;
+   const m=new THREE.Mesh(isHeart?heartGeo:coinGeo,isHeart?heartMat:coinMat);
+   const sz=.3+Math.random()*.45;m.scale.setScalar(sz);
+   m.position.set((Math.random()-.5)*9,(Math.random()-.5)*4,(Math.random()-.5)*3);
+   if(!isHeart)m.rotation.x=1.57;
+   m.userData={r:(Math.random()-.5)*.02,ph:Math.random()*6,amp:.3+Math.random()*.5};
+   g.add(m)}
+  sc.add(g);let t=0;
+  (function anim(){requestAnimationFrame(anim);t+=.016;
+   g.children.forEach(m=>{m.rotation.y+=m.userData.r*2;
+    m.position.y+=Math.sin(t*.8+m.userData.ph)*.004*m.userData.amp*10});
+   ren.render(sc,cam)})()};
+ document.head.appendChild(s)})();
 </script>
 </body>
 </html>
